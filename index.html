@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Selamat Ulang Tahun ke-24 — Marlyn Pentagraf Agam</title>
+  <meta name="description" content="Sebuah halaman kecil penuh cerita, 16 potret kenangan, dan 24 doa terbaik di hari ulang tahun ke-24 Marlyn Pentagraf Agam, 30 Januari 2027." />
+  <meta property="og:title" content="Selamat Ulang Tahun ke-24 — Marlyn Pentagraf Agam" />
+  <meta property="og:description" content="Sebuah hadiah digital kecil berisi cerita perjalanan, 16 potret kenangan, kue ulang tahun, dan 24 doa terbaik di hari ulang tahun ke-24, 30 Januari 2027." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/01-senja-danau.jpg" />
+  <meta name="theme-color" content="#fff7ef" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c97a54'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23fff8f2'%3E24%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google Fonts (gracefully falls back to system fonts if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+  <!-- Ambient Floating Dust & Confetti Canvases -->
+  <canvas id="dust-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Opening Envelope Curtain -->
+  <div id="cover" class="cover" role="dialog" aria-modal="true" aria-label="Pembuka ucapan ulang tahun">
+    <div class="cover-glow cover-glow-1" aria-hidden="true"></div>
+    <div class="cover-glow cover-glow-2" aria-hidden="true"></div>
+    <div class="cover-inner">
+      <p class="cover-eyebrow" id="cover-eyebrow">CHAPTER 24 &middot; 30 JANUARI 2027</p>
+      <div class="envelope-card">
+        <div class="envelope-flap" aria-hidden="true"></div>
+        <div class="envelope-seal" aria-hidden="true">
+          <span id="seal-age">24</span>
+        </div>
+        <p class="envelope-for">Sebuah hadiah kecil untuk</p>
+        <h1 class="envelope-name" id="cover-name">Marlyn Pentagraf Agam</h1>
+        <p class="envelope-note" id="cover-note">
+          Ada sedikit cerita, 16 potret kenangan, kue kecil untuk ditiup, dan 24 doa yang disimpan khusus untuk hari spesialmu, 30 Januari 2027.
+        </p>
+        <button id="open-btn" class="btn btn-primary btn-glow" type="button">
+          <span>Buka Hadiah</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+        <p class="envelope-hint">Tip: aktifkan suara perangkat untuk alunan musik kotak kecil</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Floating Navigation -->
+  <header id="navbar" class="navbar" aria-label="Navigasi utama">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span id="nav-brand-text">Marlyn &middot; 24</span>
+      </a>
+      <nav class="nav-links" aria-label="Bagian halaman">
+        <a href="#kisah">Kisah</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#kue">Kue</a>
+        <a href="#harapan">24 Doa</a>
+        <a href="#surat">Surat</a>
+      </nav>
+      <button id="music-toggle" class="music-btn" type="button" aria-label="Putar atau jeda musik" title="Putar / Jeda Musik">
+        <span class="sound-bars" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
+        <span class="music-label" id="music-label">Musik</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+      <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow-pill">
+            <span class="pill-spark" aria-hidden="true">&#10022;</span>
+            <span id="hero-badge">30 JANUARI 2027 &middot; HARI SPESIAL</span>
+          </div>
+          <h2 class="hero-title">
+            Selamat Ulang Tahun ke-<span id="hero-age">24</span>,<br />
+            <span class="hero-name" id="hero-name">Marlyn Pentagraf Agam</span>
+          </h2>
+          <p class="hero-subtitle" id="hero-intro">
+            Dari masa kecil yang penuh rasa penasaran hingga perempuan hangat dan tangguh hari ini. Selamat merayakan usia ke-24 pada 30 Januari 2027—terima kasih sudah terus tumbuh, bertahan, dan membawa senyum tenang di setiap langkahmu.
+          </p>
+          <div class="hero-actions">
+            <a href="#kue" class="btn btn-primary">
+              <span>Tiup Lilin Kue</span>
+            </a>
+            <a href="#galeri" class="btn btn-ghost">
+              <span>Lihat Galeri</span>
+            </a>
+          </div>
+          <div class="hero-stats" aria-label="Ringkasan halaman">
+            <div class="stat-item">
+              <strong id="stat-age">24</strong>
+              <span>Tahun Bersinar</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <strong id="stat-photos">16</strong>
+              <span>Potret Cerita</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <strong id="stat-wishes">24</strong>
+              <span>Doa &amp; Harapan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="arch-wrapper">
+            <div class="arch-ring" aria-hidden="true"></div>
+            <div class="arch-frame">
+              <img src="images/01-senja-danau.jpg" alt="Potret senja Marlyn Pentagraf Agam di tepi danau" id="hero-photo" />
+            </div>
+            <div class="float-badge float-badge-top">
+              <span class="handwritten">Shine at 24 &#10024;</span>
+            </div>
+            <div class="float-polaroid">
+              <span class="mini-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Potret Favorit</strong>
+                <small>Senja hangat &amp; senyum paling tenang</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#kisah" class="scroll-cue" aria-label="Gulir ke bagian kisah">
+        <span>Gulir ke bawah</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </a>
+    </section>
+
+    <!-- Warm Quote Ribbon -->
+    <section class="quote-ribbon reveal" aria-label="Kutipan ucapan">
+      <div class="container">
+        <p class="ribbon-quote">
+          &ldquo;Di usia 24 hari ini, semoga setiap langkahmu terasa lebih ringan, setiap lelah terbayar dengan tenang, dan setiap mimpimu menemukan jalannya sendiri.&rdquo;
+        </p>
+      </div>
+    </section>
+
+    <!-- Journey Timeline -->
+    <section id="kisah" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">Jejak Waktu</p>
+          <h2 class="section-title">Perjalanan Hingga Bab 24</h2>
+          <p class="section-desc">Potongan kecil dari dulu hingga babak ke-24 hari ini&mdash;melihat bagaimana seseorang bisa tumbuh sejauh ini tanpa kehilangan sisi tulusnya.</p>
+        </div>
+
+        <div id="timeline-list" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Polaroid Gallery -->
+    <section id="galeri" class="section section-tinted">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">Album Kenangan</p>
+          <h2 class="section-title" id="gallery-title">16 Potret Cerita</h2>
+          <p class="section-desc">Klik foto mana saja untuk melihat ukuran penuh beserta catatan kecil di baliknya.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter kategori foto">
+          <button class="filter-btn active" type="button" data-filter="semua" role="tab" aria-selected="true">Semua (16)</button>
+          <button class="filter-btn" type="button" data-filter="masa-kecil" role="tab" aria-selected="false">Masa Kecil (2)</button>
+          <button class="filter-btn" type="button" data-filter="keseharian" role="tab" aria-selected="false">Keseharian (7)</button>
+          <button class="filter-btn" type="button" data-filter="favorit" role="tab" aria-selected="false">Favorit (7)</button>
+        </div>
+
+        <div id="gallery-grid" class="polaroid-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Birthday Cake Section -->
+    <section id="kue" class="section">
+      <div class="container">
+        <div class="cake-shell reveal">
+          <div class="section-head compact">
+            <p class="section-kicker">Waktunya Make a Wish</p>
+            <h2 class="section-title">Tiup Lilin ke-24</h2>
+            <p class="section-desc" id="cake-instruction">Pejamkan mata sejenak, panjatkan satu doa paling tulus di hatimu, lalu sentuh setiap nyala lilin atau tekan tombol di bawah.</p>
+          </div>
+
+          <div class="cake-stage" aria-label="Kue ulang tahun interaktif">
+            <div class="cake-aura" aria-hidden="true"></div>
+            <div class="cake">
+              <!-- Candles -->
+              <div class="candles-row" id="candles-row">
+                <button class="candle candle-slim lit" type="button" data-candle="0" aria-label="Padamkan lilin 1">
+                  <span class="flame"></span>
+                  <span class="smoke"></span>
+                  <span class="wax-stick"></span>
+                </button>
+                <button class="candle candle-num lit" type="button" data-candle="1" aria-label="Padamkan lilin angka 2">
+                  <span class="flame"></span>
+                  <span class="smoke"></span>
+                  <span class="num-body">2</span>
+                </button>
+                <button class="candle candle-num lit" type="button" data-candle="2" aria-label="Padamkan lilin angka 4">
+                  <span class="flame"></span>
+                  <span class="smoke"></span>
+                  <span class="num-body">4</span>
+                </button>
+                <button class="candle candle-slim lit" type="button" data-candle="3" aria-label="Padamkan lilin 4">
+                  <span class="flame"></span>
+                  <span class="smoke"></span>
+                  <span class="wax-stick"></span>
+                </button>
+              </div>
+
+              <!-- Top Tier -->
+              <div class="tier tier-top">
+                <div class="icing icing-top"></div>
+                <div class="sprinkles sprinkles-top" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+
+              <!-- Bottom Tier -->
+              <div class="tier tier-bottom">
+                <div class="icing icing-bottom"></div>
+                <div class="cake-band" aria-hidden="true"></div>
+                <div class="sprinkles sprinkles-bottom" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+
+              <!-- Cake Stand -->
+              <div class="cake-plate" aria-hidden="true"></div>
+              <div class="cake-pedestal" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="cake-controls">
+            <button id="blow-all-btn" class="btn btn-primary" type="button">Tiup Semua Lilin</button>
+            <button id="mic-btn" class="btn btn-ghost" type="button">Tiup Pakai Mic</button>
+            <button id="relight-btn" class="btn btn-ghost hidden" type="button">Nyalakan Lagi</button>
+          </div>
+          <p id="mic-status" class="mic-status" role="status" aria-live="polite"></p>
+
+          <div id="wish-banner" class="wish-banner hidden" role="status" aria-live="polite">
+            <p class="wish-banner-tag handwritten">Yeay! Lilin sudah padam &#10024;</p>
+            <h3>Semoga semua doa baikmu untuk usia 24 diaminkan semesta, Marlyn.</h3>
+            <p>Selamat merayakan 24 tahun yang hangat, penuh kesehatan, tawa ringan, dan keberkahan di setiap langkahmu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 24 Flip-Card Wishes -->
+    <section id="harapan" class="section section-tinted">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-kicker">Kartu Harapan</p>
+          <h2 class="section-title">24 Doa untuk Usia 24</h2>
+          <p class="section-desc">Ketuk setiap kartu untuk membuka doa-doa kecil yang disusun khusus satu per satu untukmu.</p>
+        </div>
+
+        <div class="wishes-toolbar reveal">
+          <button id="reveal-wishes-btn" class="btn btn-primary btn-sm" type="button">Buka Semua Doa</button>
+          <button id="random-wish-btn" class="btn btn-ghost btn-sm" type="button">Pilih 1 Doa Acak</button>
+        </div>
+
+        <div id="wishes-grid" class="wishes-grid"></div>
+      </div>
+    </section>
+
+    <!-- Birthday Letter -->
+    <section id="surat" class="section">
+      <div class="container">
+        <div class="letter-card reveal">
+          <div class="letter-corner tl" aria-hidden="true"></div>
+          <div class="letter-corner tr" aria-hidden="true"></div>
+          <div class="letter-corner bl" aria-hidden="true"></div>
+          <div class="letter-corner br" aria-hidden="true"></div>
+
+          <div class="letter-header">
+            <p class="section-kicker">Catatan Kecil</p>
+            <h2 class="letter-title">Untuk Marlyn di Usia 24</h2>
+            <p class="letter-date handwritten" id="letter-date">Edisi Ulang Tahun ke-24 &middot; 30 Januari 2027</p>
+          </div>
+
+          <div class="letter-body" id="letter-body"></div>
+
+          <div class="letter-footer">
+            <div>
+              <p class="letter-closing">Dengan doa terbaik selalu,</p>
+              <p class="letter-signature handwritten" id="letter-signature">Dari seseorang yang selalu mendoakanmu</p>
+            </div>
+            <button id="letter-skip-btn" class="btn btn-ghost btn-sm" type="button">Tampilkan Semua</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="footer-script handwritten">Happy 24th Birthday, Marlyn Pentagraf Agam</p>
+      <p class="footer-sub" id="footer-sub">Dibuat khusus untuk merayakan usia ke-24 yang penuh cahaya &middot; 30 Januari 2027</p>
+      <button id="replay-btn" class="btn btn-ghost btn-sm" type="button">Putar Ulang dari Awal</button>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+    <button class="lightbox-close" id="lb-close" type="button" aria-label="Tutup">&times;</button>
+    <button class="lightbox-nav lb-prev" id="lb-prev" type="button" aria-label="Foto sebelumnya">&#8249;</button>
+    <figure class="lightbox-content">
+      <img id="lb-img" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <span class="lb-counter" id="lb-counter">1 / 16</span>
+        <h3 id="lb-title"></h3>
+        <p id="lb-note"></p>
+      </figcaption>
+    </figure>
+    <button class="lightbox-nav lb-next" id="lb-next" type="button" aria-label="Foto berikutnya">&#8250;</button>
+  </div>
+
+  <!-- Optional custom audio element (only used if CONFIG.customMusicUrl is set) -->
+  <audio id="custom-audio" loop preload="none"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
